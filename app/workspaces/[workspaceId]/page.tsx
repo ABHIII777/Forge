@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Plus, Users, FolderKanban } from "lucide-react";
@@ -8,6 +9,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Avatar } from "@/components/ui/Avatar";
 import { Progress } from "@/components/ui/Progress";
+import { Skeleton } from "@/components/feedback/Skeleton";
 import { AppShell } from "@/components/layout/AppShell";
 import { formatRelativeTime } from "@/lib/utils";
 import type { Project, User, Workspace } from "@/types";
@@ -17,13 +19,59 @@ import { useActivity } from "@/hooks/useActivity";
 export default function WorkspaceOverviewPage() {
   const params = useParams();
   const workspaceId = params.workspaceId as string;
-  // TODO(api): load real workspace, projects, activities, members.
-  const workspace = undefined as Workspace | undefined;
-  const projects: Project[] = [];
+  const [workspace, setWorkspace] = React.useState<Workspace | undefined>(undefined);
+  const [projects, setProjects] = React.useState<Project[]>([]);
+  const [members, setMembers] = React.useState<User[]>([]);
+  const [isLoading, setIsLoading] = React.useState(true);
+
+  React.useEffect(() => {
+    if (!workspaceId) return;
+    const controller = new AbortController();
+
+    fetch(`/api/workspaces/${workspaceId}`, { signal: controller.signal })
+      .then(async (res) => {
+        if (!res.ok) {
+          setWorkspace(undefined);
+          return;
+        }
+        const data = (await res.json()) as {
+          workspace?: Workspace;
+          projects?: Project[];
+          members?: User[];
+        };
+        setWorkspace(data.workspace);
+        setProjects(Array.isArray(data.projects) ? data.projects : []);
+        setMembers(Array.isArray(data.members) ? data.members : []);
+      })
+      .catch((err) => {
+        if ((err as Error).name !== "AbortError") {
+          setWorkspace(undefined);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, [workspaceId]);
+
   const { items: activities } = useActivity(
     workspaceId ? { workspaceId, limit: 5 } : { limit: 5 },
   );
-  const members: User[] = [];
+
+  if (isLoading) {
+    return (
+      <AppShell>
+        <div className="p-6 max-w-[1400px] mx-auto space-y-6">
+          <Skeleton className="h-8 w-64" />
+          <Skeleton className="h-24 w-full" />
+          <Skeleton className="h-64 w-full" />
+        </div>
+      </AppShell>
+    );
+  }
 
   if (!workspace) {
     return (

@@ -23,14 +23,18 @@ interface HeaderProps {
 }
 
 export function Header({ onSearchOpen, onMenuToggle }: HeaderProps) {
-  // TODO(api): load real current user.
-  const currentUser = null as AppUser | null;
-
-  const [user, setUser] = useState<{ displayName?: string }[]>([]);
+  const [currentUser, setCurrentUser] = useState<AppUser | null>(null);
 
   useEffect(() => {
-    fetch("/api/dashboard").then((res) => res.json()).then((data) => setUser(data)).catch((err) => console.log(err))
-  }, [])
+    const controller = new AbortController();
+    fetch("/api/users/me", { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.user) setCurrentUser(data.user as AppUser);
+      })
+      .catch(() => undefined);
+    return () => controller.abort();
+  }, []);
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b-2 border-[var(--color-border-primary)] bg-[var(--color-bg-secondary)] px-4">
@@ -66,8 +70,8 @@ export function Header({ onSearchOpen, onMenuToggle }: HeaderProps) {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="sm" className="gap-2" aria-label="User menu">
-              <Avatar name={user[0]?.displayName} size="xs" />
-              <span className="hidden sm:inline text-sm">{user[0]?.displayName}</span>
+              <Avatar name={currentUser?.displayName} size="xs" />
+              <span className="hidden sm:inline text-sm">{currentUser?.displayName ?? "Account"}</span>
               <ChevronDown className="h-3 w-3 text-[var(--color-text-muted)]" />
             </Button>
           </DropdownMenuTrigger>
