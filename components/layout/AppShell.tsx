@@ -12,6 +12,7 @@ interface AppShellProps {
 
 export function AppShell({ children }: AppShellProps) {
   const [sidebarCollapsed, setSidebarCollapsed] = React.useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = React.useState(false);
   const [searchOpen, setSearchOpen] = React.useState(false);
 
   React.useEffect(() => {
@@ -27,14 +28,32 @@ export function AppShell({ children }: AppShellProps) {
 
   return (
     <div className="min-h-screen bg-[var(--color-bg-primary)]">
-      <Sidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
+      <Sidebar
+        collapsed={sidebarCollapsed}
+        onToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
+        mobileOpen={mobileSidebarOpen}
+        onMobileClose={() => setMobileSidebarOpen(false)}
+      />
+
+      {mobileSidebarOpen && (
+        <button
+          type="button"
+          aria-label="Close navigation overlay"
+          onClick={() => setMobileSidebarOpen(false)}
+          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden"
+        />
+      )}
+
       <div
         className={cn(
           "transition-all duration-200",
-          sidebarCollapsed ? "ml-[68px]" : "ml-64"
+          sidebarCollapsed ? "lg:ml-[68px]" : "lg:ml-64",
         )}
       >
-        <Header onSearchOpen={() => setSearchOpen(true)} />
+        <Header
+          onSearchOpen={() => setSearchOpen(true)}
+          onMenuToggle={() => setMobileSidebarOpen(true)}
+        />
         <main className="min-h-[calc(100vh-3.5rem)]">{children}</main>
       </div>
       <SearchPalette open={searchOpen} onOpenChange={setSearchOpen} />

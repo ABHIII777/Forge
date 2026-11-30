@@ -24,6 +24,19 @@ export const createProjectSchema = z.object({
     status: z.enum(["planning", "active", "on_hold", "completed", "archived"]).default("planning"),
 })
 
+export const updateProjectSchema = z.object({
+    name: z.string().trim().min(3).max(100).optional(),
+    description: z.preprocess(
+        (v) => (v === "" ? null : v),
+        z.string().trim().min(10).max(2000).nullable().optional(),
+    ),
+    key: z.string().trim().toUpperCase().regex(/^[A-Z0-9]{2,6}$/).optional(),
+    status: z.enum(["planning", "active", "on_hold", "completed", "archived"]).optional(),
+    progress: z.coerce.number().int().min(0).max(100).optional(),
+}).refine((v) => Object.values(v).some((value) => value !== undefined), {
+    message: "Nothing to update",
+})
+
 export const createWorkspaceSchema = z.object({
     name: z.string().trim().min(3).max(20),
     slug: z.string().trim().toLowerCase().regex(/^[a-z0-9-]{2,50}$/).optional(),

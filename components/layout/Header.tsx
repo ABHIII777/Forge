@@ -2,8 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Search, Command, Moon, Sun, LogOut, User, Settings, ChevronDown } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Search, Command, LogOut, User, Settings, ChevronDown, Menu } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Avatar } from "@/components/ui/Avatar";
 import {
@@ -20,9 +19,10 @@ import type { User as AppUser } from "@/types";
 
 interface HeaderProps {
   onSearchOpen: () => void;
+  onMenuToggle: () => void;
 }
 
-export function Header({ onSearchOpen }: HeaderProps) {
+export function Header({ onSearchOpen, onMenuToggle }: HeaderProps) {
   // TODO(api): load real current user.
   const currentUser = null as AppUser | null;
 
@@ -35,7 +35,16 @@ export function Header({ onSearchOpen }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b-2 border-[var(--color-border-primary)] bg-[var(--color-bg-secondary)] px-4">
       {/* Left: Search Trigger */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1 sm:gap-3">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onMenuToggle}
+          className="-ml-2 px-2 lg:hidden"
+          aria-label="Open navigation"
+        >
+          <Menu className="h-5 w-5" />
+        </Button>
         <Button
           variant="ghost"
           size="sm"

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/Tooltip";
+import { Providers } from "./providers";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -28,9 +29,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
       <body>
-        <TooltipProvider delayDuration={0}>
-          {children}
-        </TooltipProvider>
+        <Providers>
+          <TooltipProvider delayDuration={0}>
+            {children}
+          </TooltipProvider>
+        </Providers>
       </body>
     </html>
   );

@@ -14,6 +14,8 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Badge } from "@/components/ui/Badge";
+import { useAppDispatch } from "@/lib/store/hooks";
+import { fetchProjects } from "@/features/projects/store/projectsSlice";
 import type { ProjectStatus } from "@/types";
 import { Check } from "lucide-react";
 
@@ -55,6 +57,7 @@ export function CreateProjectModal({
   onCreated,
 }: CreateProjectModalProps) {
   const router = useRouter();
+  const dispatch = useAppDispatch();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [errors, setErrors] = React.useState<FormErrors>({});
   const [formError, setFormError] = React.useState<string | null>(null);
@@ -158,6 +161,7 @@ export function CreateProjectModal({
         workspaceId: res.project.workspaceId,
         status: res.project.status,
       });
+      dispatch(fetchProjects());
       onCreated?.();
     } catch (err) {
       console.error("Project creation failed", err);
