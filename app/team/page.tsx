@@ -35,8 +35,6 @@ export default function GlobalTeamPage() {
 
   React.useEffect(() => {
     const controller = new AbortController();
-    setIsLoading(true);
-    setError(null);
     fetch("/api/workspaces", { signal: controller.signal })
       .then((res) => {
         if (!res.ok) throw new Error("Failed to load workspaces");

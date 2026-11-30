@@ -48,8 +48,6 @@ export default function TeamPage() {
 
   const loadMembers = React.useCallback(async (signal?: AbortSignal) => {
     if (!workspaceId) return;
-    setIsLoading(true);
-    setLoadError(null);
     try {
       const res = await fetch(`/api/workspaces/${workspaceId}/members`, { signal });
       const data = await res.json().catch(() => null);
@@ -58,6 +56,7 @@ export default function TeamPage() {
         setMembers([]);
         return;
       }
+      setLoadError(null);
       setMembers(((data as { members?: WorkspaceMemberRow[] })?.members ?? []));
     } catch (err) {
       if ((err as { name?: string })?.name === "AbortError") return;
@@ -70,7 +69,7 @@ export default function TeamPage() {
 
   React.useEffect(() => {
     const controller = new AbortController();
-    loadMembers(controller.signal);
+    void Promise.resolve().then(() => loadMembers(controller.signal));
     return () => controller.abort();
   }, [loadMembers]);
 

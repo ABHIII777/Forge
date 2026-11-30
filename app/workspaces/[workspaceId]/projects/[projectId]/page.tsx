@@ -31,8 +31,6 @@ export default function ProjectOverviewPage() {
   const [notFound, setNotFound] = React.useState(false);
 
   React.useEffect(() => {
-    setIsLoading(true);
-    setNotFound(false);
     fetch(`/api/projects/${projectId}`)
       .then((res) => {
         if (res.status === 404) {
