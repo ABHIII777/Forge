@@ -39,27 +39,74 @@ const typeLabels: Record<SearchResultType, string> = {
 export function SearchPalette({ open, onOpenChange }: SearchPaletteProps) {
   const router = useRouter();
   const [query, setQuery] = React.useState("");
+  const [results, setResults] = React.useState<SearchResult[]>([]);
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [isLoading, setIsLoading] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
 
-  const results = React.useMemo<SearchResult[]>(() => {
-    if (!query.trim()) return [];
-    // TODO(api): search real projects, issues, discussions, users.
-    return [];
+  React.useEffect(() => {
+    const trimmed = query.trim();
+    if (!trimmed) {
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      setIsLoading(true);
+      try {
+        const res = await fetch(
+          `/api/search?q=${encodeURIComponent(trimmed)}`,
+          { signal: controller.signal },
+        );
+        if (!res.ok) {
+          setResults([]);
+          return;
+        }
+        const data = (await res.json()) as { results?: SearchResult[] };
+        setResults(Array.isArray(data.results) ? data.results : []);
+        setSelectedIndex(0);
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") {
+          setResults([]);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
+      }
+    }, 180);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, [query]);
 
   React.useEffect(() => {
-    setSelectedIndex(0);
-  }, [results]);
-
-  React.useEffect(() => {
     if (open) {
-      setQuery("");
-      setSelectedIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 0);
+      const timer = window.setTimeout(() => inputRef.current?.focus(), 0);
+      return () => window.clearTimeout(timer);
     }
   }, [open]);
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (!nextOpen) {
+      setQuery("");
+      setResults([]);
+      setSelectedIndex(0);
+      setIsLoading(false);
+    }
+    onOpenChange(nextOpen);
+  };
+
+  const handleQueryChange = (value: string) => {
+    setQuery(value);
+    setSelectedIndex(0);
+    if (!value.trim()) {
+      setResults([]);
+      setIsLoading(false);
+    }
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") {
@@ -75,7 +122,7 @@ export function SearchPalette({ open, onOpenChange }: SearchPaletteProps) {
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent size="lg" className="p-0 overflow-hidden">
         <div className="flex items-center gap-3 px-4 border-b-2 border-[var(--color-border-primary)]">
           <Search className="h-5 w-5 text-[var(--color-text-muted)]" />
@@ -84,7 +131,7 @@ export function SearchPalette({ open, onOpenChange }: SearchPaletteProps) {
             type="text"
             placeholder="Search projects, issues, discussions, users..."
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => handleQueryChange(e.target.value)}
             onKeyDown={handleKeyDown}
             className="flex-1 bg-transparent py-4 text-sm font-mono text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:outline-none"
             aria-label="Search"
