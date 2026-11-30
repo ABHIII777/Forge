@@ -64,3 +64,85 @@ export async function GET(
     );
   }
 }
+
+const updateWorkspaceSchema = z.object({
+  name: z.string().trim().min(1).max(100).optional(),
+  slug: z
+    .string()
+    .trim()
+    .min(1)
+    .max(60)
+    .regex(/^[a-z0-9-]+$/, "Slug must be lowercase alphanumeric with hyphens")
+    .optional(),
+  description: z.string().max(500).nullable().optional(),
+});
+
+export async function PATCH(
+  req: Request,
+  { params }: { params: Promise<{ workspaceId: string }> },
+) {
+  const { workspaceId } = await params;
+  const check = z.string().uuid().safeParse(workspaceId);
+  if (!check.success) {
+    return NextResponse.json({ error: "Invalid workspaceId" }, { status: 400 });
+  }
+
+  const body = await req.json().catch(() => null);
+  const parsed = updateWorkspaceSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message ?? "Invalid input" },
+      { status: 400 },
+    );
+  }
+
+  try {
+    const [updated] = await db
+      .update(workspace)
+      .set({ ...parsed.data, updatedAt: new Date() })
+      .where(eq(workspace.id, check.data))
+      .returning();
+
+    if (!updated) {
+      return NextResponse.json({ error: "Workspace not found" }, { status: 404 });
+    }
+
+    return NextResponse.json({ workspace: updated }, { status: 200 });
+  } catch (err) {
+    console.error("Failed to update workspace:", err);
+    return NextResponse.json(
+      { error: "Failed to update workspace" },
+      { status: 500 },
+    );
+  }
+}
+
+export async function DELETE(
+  _req: Request,
+  { params }: { params: Promise<{ workspaceId: string }> },
+) {
+  const { workspaceId } = await params;
+  const check = z.string().uuid().safeParse(workspaceId);
+  if (!check.success) {
+    return NextResponse.json({ error: "Invalid workspaceId" }, { status: 400 });
+  }
+
+  try {
+    const [deleted] = await db
+      .delete(workspace)
+      .where(eq(workspace.id, check.data))
+      .returning({ id: workspace.id });
+
+    if (!deleted) {
+      return NextResponse.json({ error: "Workspace not found" }, { status: 404 });
+    }
+
+    return NextResponse.json({ id: deleted.id }, { status: 200 });
+  } catch (err) {
+    console.error("Failed to delete workspace:", err);
+    return NextResponse.json(
+      { error: "Failed to delete workspace" },
+      { status: 500 },
+    );
+  }
+}
