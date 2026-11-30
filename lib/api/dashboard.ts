@@ -30,9 +30,14 @@ export interface AssignedIssue {
 
 export interface DashboardData {
     user: User;
+    selectedWorkspaceId: string | null;
     stats: DashboardStats;
     workspaces: DashboardWorkspace[];
-    recentProjects: (Project & { issueCount: number })[];
+    recentProjects: (Project & {
+        issueCount: number;
+        openIssueCount: number;
+        memberCount: number;
+    })[];
     assignedIssues: AssignedIssue[];
     onlineUsers: Pick<User, "id" | "displayName" | "username" | "avatarUrl" | "role" | "isOnline">[];
 }
@@ -59,8 +64,9 @@ export function toIssue(row: AssignedIssue): Issue {
     };
 }
 
-export async function fetchDashboard(): Promise<DashboardData> {
-    const res = await fetch("/api/dashboard");
+export async function fetchDashboard(workspaceId?: string): Promise<DashboardData> {
+    const query = workspaceId ? `?workspaceId=${encodeURIComponent(workspaceId)}` : "";
+    const res = await fetch(`/api/dashboard${query}`);
     const body = await res.json().catch(() => null);
     if (!res.ok) {
         throw new Error(

@@ -128,18 +128,30 @@ function MiniCalendar() {
 }
 
 export default function DashboardPage() {
-  const { data, loading, error, refetch } = useDashboard();
+  const [selectedWorkspaceId, setSelectedWorkspaceId] = React.useState<
+    string | undefined
+  >(undefined);
+  const { data, loading, error, refetch } = useDashboard(selectedWorkspaceId);
   const [period, setPeriod] = React.useState<(typeof PERIODS)[number]>("Today");
   const [isCreateModalOpen, setIsCreateModalOpen] = React.useState(false);
+  const [spotlightProjectId, setSpotlightProjectId] = React.useState<
+    string | null
+  >(null);
 
   const firstName = data?.user.displayName.split(" ")[0] ?? "there";
-  const featuredProject = data?.recentProjects[0] ?? null;
+  const activeWorkspace = data?.workspaces.find(
+    (w) => w.id === (data.selectedWorkspaceId ?? selectedWorkspaceId),
+  );
+  const featuredProject =
+    data?.recentProjects.find((p) => p.id === spotlightProjectId) ??
+    data?.recentProjects[0] ??
+    null;
 
   const kpis = data
     ? [
         {
-          label: "Active Projects",
-          value: data.stats.activeProjects,
+          label: "Total Projects",
+          value: data.recentProjects.length,
           icon: FolderKanban,
         },
         {
@@ -170,11 +182,32 @@ export default function DashboardPage() {
               {loading ? "Welcome back" : `Welcome back, ${firstName}`}
             </h1>
             <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-              Here&apos;s a quick overview of your workspace today.
+              {activeWorkspace
+                ? `Overview of ${activeWorkspace.name} workspace.`
+                : "Here's a quick overview across all your workspaces."}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {data && data.workspaces.length > 0 && (
+              <select
+                aria-label="Select workspace"
+                value={selectedWorkspaceId ?? data.selectedWorkspaceId ?? "all"}
+                onChange={(e) => {
+                  setSpotlightProjectId(null);
+                  setSelectedWorkspaceId(e.target.value);
+                }}
+                className="rounded-full border border-[var(--color-border-primary)] bg-[var(--color-bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-primary)] shadow-2xs focus:outline-none"
+              >
+                {data.workspaces.map((ws) => (
+                  <option key={ws.id} value={ws.id}>
+                    {ws.name}
+                  </option>
+                ))}
+                <option value="all">All Workspaces</option>
+              </select>
+            )}
+
             <div className="inline-flex items-center gap-1 rounded-full border border-[var(--color-border-primary)] bg-[var(--color-bg-elevated)] p-1 shadow-2xs">
               {PERIODS.map((item) => (
                 <button
@@ -294,7 +327,8 @@ export default function DashboardPage() {
                           return (
                             <tr
                               key={project.id}
-                              className="group hover:bg-[var(--color-bg-secondary)] transition-colors"
+                              onClick={() => setSpotlightProjectId(project.id)}
+                              className="group cursor-pointer hover:bg-[var(--color-bg-secondary)] transition-colors"
                             >
                               <td className="py-3.5 pr-4">
                                 <p className="font-semibold text-[var(--color-text-primary)]">
@@ -321,7 +355,7 @@ export default function DashboardPage() {
                                 </div>
                               </td>
                               <td className="py-3.5 px-3 hidden sm:table-cell font-mono text-xs text-[var(--color-text-secondary)]">
-                                {project.issueCount}
+                                {project.openIssueCount}/{project.issueCount}
                               </td>
                               <td className="py-3.5 px-3 hidden md:table-cell text-xs text-[var(--color-text-muted)]">
                                 <span className="inline-flex items-center gap-1">
@@ -581,7 +615,11 @@ export default function DashboardPage() {
       <CreateProjectModal
         open={isCreateModalOpen}
         onOpenChange={setIsCreateModalOpen}
-        defaultWorkspaceId={data?.workspaces[0]?.id}
+        defaultWorkspaceId={
+          selectedWorkspaceId && selectedWorkspaceId !== "all"
+            ? selectedWorkspaceId
+            : data?.selectedWorkspaceId ?? data?.workspaces[0]?.id
+        }
       />
     </AppShell>
   );
