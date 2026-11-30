@@ -4,7 +4,7 @@ import * as React from "react";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import { cn } from "@/lib/utils";
 
-export interface TooltipProps extends React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Provider> {}
+export type TooltipProps = React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Provider>;
 
 const TooltipProvider = TooltipPrimitive.Provider;
 

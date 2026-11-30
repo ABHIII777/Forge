@@ -40,7 +40,6 @@ export default function IssuesPage() {
   }, [projectId, issuesVersion])
 
   React.useEffect(() => {
-    setIsLoading(true);
     fetch(`/api/projects/${projectId}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {

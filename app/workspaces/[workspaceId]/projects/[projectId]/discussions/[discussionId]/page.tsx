@@ -34,7 +34,7 @@ export default function DiscussionDetailPage() {
   const [replies, setReplies] = React.useState<DiscussionReply[]>([])
   const [usersById, setUsersById] = React.useState<Record<string, AppUser>>({})
 
-  const [isLoading, setIsLoading] = React.useState(false)
+  const [isLoading, setIsLoading] = React.useState(Boolean(discussionId))
   const [notFound, setNotFound] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
   const [replyContent, setReplyContent] = React.useState("")
@@ -44,9 +44,6 @@ export default function DiscussionDetailPage() {
   React.useEffect(() => {
     if (!discussionId) return;
     const controller = new AbortController();
-    setIsLoading(true);
-    setNotFound(false);
-    setError(null);
     fetch(`/api/discussion/${discussionId}`, { signal: controller.signal })
       .then((res) => {
         if (res.status === 404) {

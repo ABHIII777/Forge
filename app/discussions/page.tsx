@@ -23,8 +23,6 @@ export default function GlobalDiscussionsPage() {
 
   React.useEffect(() => {
     const controller = new AbortController();
-    setIsLoading(true);
-    setError(null);
     fetch("/api/discussion", { signal: controller.signal })
       .then((res) => {
         if (!res.ok) throw new Error("Failed to load discussions");

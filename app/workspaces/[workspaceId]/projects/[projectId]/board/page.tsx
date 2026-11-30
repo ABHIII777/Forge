@@ -42,15 +42,9 @@ export default function BoardPage() {
   const [issuesVersion, setIssuesVersion] = React.useState(0)
 
   React.useEffect(() => {
-    if (!projectId) {
-      setNotFound(true)
-      setIsLoading(false)
-      return;
-    }
+    if (!projectId) return;
 
     const controller = new AbortController();
-    setIsLoading(true)
-    setNotFound(false)
 
     fetch(`/api/projects/${projectId}`, { signal: controller.signal})
       .then((res) => {
