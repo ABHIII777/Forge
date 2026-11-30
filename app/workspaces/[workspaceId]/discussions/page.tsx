@@ -89,7 +89,7 @@ export default function WorkspaceDiscussionsPage() {
                 href={
                   discussion.projectId
                     ? `/workspaces/${workspaceId}/projects/${discussion.projectId}/discussions/${discussion.id}`
-                    : "/discussions"
+                    : `/discussions/${discussion.id}`
                 }
                 className="flex items-start justify-between gap-4 p-4 hover:bg-[var(--color-bg-tertiary)] transition-colors"
               >

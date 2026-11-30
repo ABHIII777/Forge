@@ -97,7 +97,7 @@ export async function GET(req: Request) {
         subtitle: d.category,
         url: d.projectId
           ? `/workspaces/${d.workspaceId}/projects/${d.projectId}/discussions/${d.id}`
-          : "/discussions",
+          : `/discussions/${d.id}`,
       })),
       ...users.map((u) => ({
         id: u.id,

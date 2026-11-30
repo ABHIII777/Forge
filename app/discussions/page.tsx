@@ -92,9 +92,10 @@ export default function GlobalDiscussionsPage() {
                 discussion.updatedAt;
               const href = discussion.projectId
                 ? `/workspaces/${discussion.workspaceId}/projects/${discussion.projectId}/discussions/${discussion.id}`
-                : null;
-              const card = (
-                <Card variant="hover" className="p-4 cursor-pointer">
+                : `/discussions/${discussion.id}`;
+              return (
+                <Link key={discussion.id} href={href} className="block">
+                  <Card variant="hover" className="p-4 cursor-pointer">
                     <div className="flex items-start gap-4">
                       <Avatar name={author?.displayName} size="md" />
                       <div className="flex-1 min-w-0">
@@ -119,13 +120,7 @@ export default function GlobalDiscussionsPage() {
                       </div>
                     </div>
                   </Card>
-              );
-              return href ? (
-                <Link key={discussion.id} href={href} className="block">
-                  {card}
                 </Link>
-              ) : (
-                <div key={discussion.id}>{card}</div>
               );
             })}
             {filteredDiscussions.length === 0 && (

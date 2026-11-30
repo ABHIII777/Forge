@@ -33,7 +33,6 @@ export async function GET(req: Request) {
         const rows = await db.query.discussion.findMany({
             where,
             orderBy: (d, { desc }) => [desc(d.updatedAt)],
-            limit: 100,
         });
 
         return NextResponse.json({ discussions: rows }, { status: 200 });
