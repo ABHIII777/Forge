@@ -112,10 +112,10 @@ function MiniCalendar() {
           ) : (
             <span
               key={day}
-              className={`flex h-8 items-center justify-center rounded-lg text-xs font-medium transition-colors ${
+              className={`flex h-9 items-center justify-center rounded-xl text-xs font-medium tabular-nums transition-colors ${
                 isToday(day)
                   ? "bg-[var(--color-accent-primary)] text-[var(--color-text-inverse)] font-semibold shadow-xs"
-                  : "bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)]"
+                  : "bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-tertiary)]"
               }`}
             >
               {String(day).padStart(2, "0")}
@@ -162,7 +162,7 @@ export default function DashboardPage() {
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
+      <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6">
         {/* Greeting + Period Switcher + Primary CTA */}
         <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
@@ -222,12 +222,14 @@ export default function DashboardPage() {
                   : kpis.map((stat) => (
                       <div key={stat.label} className="px-2 py-1">
                         <div className="flex items-center gap-2.5">
-                          <stat.icon className="h-4 w-4 text-[var(--color-text-muted)]" />
-                          <span className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-text-primary)]">
+                          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--color-bg-elevated)] border border-[var(--color-border-primary)] text-[var(--color-text-secondary)]">
+                            <stat.icon className="h-4 w-4" strokeWidth={1.75} />
+                          </span>
+                          <span className="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-[var(--color-text-primary)]">
                             {stat.value}
                           </span>
                         </div>
-                        <p className="mt-1 text-xs font-medium text-[var(--color-text-muted)]">
+                        <p className="mt-1.5 text-xs font-medium text-[var(--color-text-muted)]">
                           {stat.label}
                         </p>
                       </div>

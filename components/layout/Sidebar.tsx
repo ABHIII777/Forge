@@ -11,7 +11,7 @@ import {
   Users,
   Activity,
   Settings,
-  HelpCircle,
+  User,
   Plus,
   X,
 } from "lucide-react";
@@ -41,7 +41,7 @@ const primaryNavItems = [
 
 const secondaryNavItems = [
   { href: "/settings", label: "Settings", icon: Settings },
-  { href: "/profile", label: "Profile", icon: HelpCircle },
+  { href: "/profile", label: "Profile", icon: User },
 ];
 
 export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
@@ -126,11 +126,11 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
                 className={cn(
                   "flex h-10 w-10 items-center justify-center rounded-xl transition-all",
                   isActive
-                    ? "bg-[var(--color-bg-tertiary)] text-[var(--color-text-primary)] shadow-xs"
-                    : "text-[var(--color-text-muted)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)]",
+                    ? "bg-[var(--color-accent-primary)] text-[var(--color-text-inverse)] shadow-xs"
+                    : "text-[var(--color-text-muted)] hover:bg-[var(--color-bg-tertiary)] hover:text-[var(--color-text-primary)]",
                 )}
               >
-                <item.icon className="h-[18px] w-[18px]" />
+                <item.icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
               </Link>
             );
           })}
@@ -150,11 +150,11 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
                 className={cn(
                   "flex h-10 w-10 items-center justify-center rounded-xl transition-all",
                   isActive
-                    ? "bg-[var(--color-bg-tertiary)] text-[var(--color-text-primary)] shadow-xs"
-                    : "text-[var(--color-text-muted)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)]",
+                    ? "bg-[var(--color-accent-primary)] text-[var(--color-text-inverse)] shadow-xs"
+                    : "text-[var(--color-text-muted)] hover:bg-[var(--color-bg-tertiary)] hover:text-[var(--color-text-primary)]",
                 )}
               >
-                <item.icon className="h-[18px] w-[18px]" />
+                <item.icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
               </Link>
             );
           })}
