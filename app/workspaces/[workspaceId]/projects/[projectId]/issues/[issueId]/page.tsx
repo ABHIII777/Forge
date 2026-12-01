@@ -181,7 +181,7 @@ export default function IssueDetailPage() {
   return (
     <AppShell>
       <div className="p-6 max-w-[1400px] mx-auto">
-        {/* Breadcrumb */}
+
         <div className="flex items-center gap-2 mb-6 text-sm text-[var(--color-text-muted)]">
           <Link href={`/workspaces/${workspaceId}/projects/${projectId}`} className="hover:text-[var(--color-text-primary)] transition-colors">{project.name}</Link>
           <span>/</span>
@@ -191,9 +191,9 @@ export default function IssueDetailPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Main Content */}
+
           <div className="lg:col-span-2 space-y-6">
-            {/* Issue Header */}
+
             <div>
               <div className="flex items-center gap-3 mb-2">
                 <span className="text-sm font-mono text-[var(--color-text-muted)]">#{issue.number}</span>
@@ -203,7 +203,6 @@ export default function IssueDetailPage() {
               <h1 className="text-2xl font-bold text-[var(--color-text-primary)]">{issue.title}</h1>
             </div>
 
-            {/* Description */}
             <Card>
               <CardContent>
                 <div className="prose prose-invert max-w-none">
@@ -212,7 +211,6 @@ export default function IssueDetailPage() {
               </CardContent>
             </Card>
 
-            {/* Labels */}
             {(issue.labels ?? []).length > 0 && (
               <div className="flex items-center gap-2">
                 <Tag className="h-4 w-4 text-[var(--color-text-muted)]" />
@@ -226,11 +224,9 @@ export default function IssueDetailPage() {
 
             <Separator />
 
-            {/* Comments */}
             <div>
               <h2 className="text-lg font-semibold text-[var(--color-text-primary)] mb-4">Comments ({issue.commentsCount})</h2>
 
-              {/* Comment Input */}
               <Card className="mb-4">
                 <CardContent>
                   <Textarea placeholder="Add a comment..." value={comment} onChange={(e) => setComment(e.target.value)} rows={3} />
@@ -240,7 +236,6 @@ export default function IssueDetailPage() {
                 </CardContent>
               </Card>
 
-              {/* Mock Comments */}
               <div className="space-y-4">
                 {showComments.map((comment) => {
                   const reporter = usersById[comment.authorId]
@@ -282,7 +277,6 @@ export default function IssueDetailPage() {
             </div>
           </div>
 
-          {/* Sidebar */}
           <div className="space-y-6">
             <Card>
               <CardHeader><CardTitle>Details</CardTitle></CardHeader>

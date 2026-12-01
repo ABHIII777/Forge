@@ -6,7 +6,7 @@ import { session, user } from "@/db/schema";
 
 export async function GET() {
     try {
-        // TODO(auth): resolve the signed-in user instead of the first user.
+
         const [me] = await db.select({ id: user.id }).from(user).limit(1);
         if (!me) {
             return NextResponse.json({ error: "No users exist" }, { status: 404 });

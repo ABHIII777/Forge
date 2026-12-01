@@ -56,7 +56,7 @@ const stats = [
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-[var(--color-bg-primary)]">
-      {/* Navigation */}
+
       <header className="border-b-2 border-[var(--color-border-primary)] sticky top-0 z-50 bg-[var(--color-bg-primary)]/95 backdrop-blur-sm">
         <nav className="max-w-[1400px] mx-auto px-6 py-4 flex items-center justify-between">
           <Link href="/" className="inline-flex items-center gap-3">
@@ -82,7 +82,6 @@ export default function LandingPage() {
         </nav>
       </header>
 
-      {/* Hero Section */}
       <main className="relative">
         <section className="max-w-[1400px] mx-auto px-6 py-20 md:py-32">
           <div className="text-center max-w-3xl mx-auto">
@@ -114,7 +113,6 @@ export default function LandingPage() {
             </p>
           </div>
 
-          {/* Hero Visual */}
           <div className="mt-16 relative animate-fade-in" style={{ animationDelay: "400ms" }}>
             <div className="card-base border-hard-lg overflow-hidden max-w-5xl mx-auto">
               <div className="bg-[var(--color-bg-secondary)] border-b-2 border-[var(--color-border-primary)] px-4 py-3 flex items-center gap-2">
@@ -175,7 +173,6 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Trusted By */}
         <section className="border-y-2 border-[var(--color-border-primary)] py-12">
           <div className="max-w-[1400px] mx-auto px-6">
             <p className="text-center text-xs font-mono text-[var(--color-text-muted)] tracking-widest uppercase mb-8">Trusted by innovative teams worldwide</p>
@@ -190,7 +187,6 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Features */}
         <section id="features" className="py-20 md:py-32">
           <div className="max-w-[1400px] mx-auto px-6">
             <div className="text-center max-w-2xl mx-auto mb-16">
@@ -215,7 +211,6 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Stats */}
         <section id="stats" className="bg-[var(--color-bg-secondary)] border-y-2 border-[var(--color-border-primary)] py-20">
           <div className="max-w-[1400px] mx-auto px-6">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
@@ -229,7 +224,6 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* CTA */}
         <section className="py-20 md:py-32">
           <div className="max-w-[1400px] mx-auto px-6">
             <div className="card-base border-hard-lg p-8 md:p-12 text-center max-w-3xl mx-auto relative overflow-hidden">
@@ -255,7 +249,6 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Footer */}
         <footer className="border-t-2 border-[var(--color-border-primary)] py-12 bg-[var(--color-bg-secondary)]">
           <div className="max-w-[1400px] mx-auto px-6">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">

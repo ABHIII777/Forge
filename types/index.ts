@@ -108,8 +108,7 @@ export interface Discussion {
   viewsCount: number;
   isPinned: boolean;
   isLocked: boolean;
-  // Not a DB column (db/schema.ts has createdAt/updatedAt only);
-  // present on some legacy payloads, otherwise fall back to updatedAt.
+
   lastActivityAt?: Date | string;
   createdAt: Date | string;
   updatedAt: Date | string;

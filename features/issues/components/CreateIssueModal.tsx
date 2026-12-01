@@ -91,8 +91,7 @@ export function CreateIssueModal({ open, onOpenChange, projectId, workspaceId, o
         ),
       )
       .catch((err) => console.log(err));
-    // TODO(auth): reporter will be the signed-in user; until then the API
-    // attributes to the first user, so show who that is.
+
     fetch("/api/users")
       .then((res) => (res.ok ? res.json() : { users: [] }))
       .then((data) => {

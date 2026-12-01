@@ -26,7 +26,7 @@ export async function GET(req: Request) {
   }
 
   try {
-    // TODO(auth): scope everything to the signed-in user instead of the first user.
+
     const [me] = await db
       .select({
         id: user.id,

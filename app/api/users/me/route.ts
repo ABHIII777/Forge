@@ -17,7 +17,6 @@ const publicColumns = {
     createdAt: user.createdAt,
 };
 
-// TODO(auth): resolve the signed-in user instead of the first user.
 async function getMe() {
     const [me] = await db.select(publicColumns).from(user).limit(1);
     return me ?? null;

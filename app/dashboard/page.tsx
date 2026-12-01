@@ -205,7 +205,7 @@ export default function DashboardPage() {
   return (
     <AppShell>
       <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6">
-        {/* Greeting + Period Switcher + Primary CTA */}
+
         <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-text-primary)]">
@@ -283,9 +283,9 @@ export default function DashboardPage() {
           />
         ) : (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Left Main Column (2/3) */}
+
             <div className="space-y-6 lg:col-span-8">
-              {/* 4 Clean KPI Counters */}
+
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 {loading || !data
                   ? Array.from({ length: 4 }).map((_, i) => (
@@ -308,7 +308,6 @@ export default function DashboardPage() {
                     ))}
               </div>
 
-              {/* Projects Overview Table Card */}
               <Card className="p-5 sm:p-6">
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                   <div>
@@ -420,7 +419,6 @@ export default function DashboardPage() {
                 )}
               </Card>
 
-              {/* Task Board Preview Card */}
               <Card className="p-5 sm:p-6">
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                   <div>
@@ -507,9 +505,8 @@ export default function DashboardPage() {
               </Card>
             </div>
 
-            {/* Right Sidebar Column (1/3) */}
             <div className="space-y-6 lg:col-span-4">
-              {/* Calendar Section */}
+
               <div>
                 <div className="mb-3 flex items-center justify-between">
                   <div>
@@ -529,7 +526,6 @@ export default function DashboardPage() {
                 <MiniCalendar />
               </div>
 
-              {/* Featured Project Card */}
               <div>
                 <div className="mb-3 flex items-center justify-between">
                   <div>

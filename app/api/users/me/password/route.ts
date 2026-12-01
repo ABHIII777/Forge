@@ -13,7 +13,7 @@ export async function POST(req: Request) {
     }
 
     try {
-        // TODO(auth): resolve the signed-in user instead of the first user.
+
         const [me] = await db
             .select({ id: user.id, password: user.password })
             .from(user)

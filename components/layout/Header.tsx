@@ -46,7 +46,7 @@ export function Header({ onSearchOpen, onMenuToggle }: HeaderProps) {
   return (
     <header className="sticky top-0 z-20 h-16 bg-[var(--color-bg-primary)]/90 backdrop-blur-md">
       <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
-        {/* Left: Brand & Mobile Menu */}
+
         <div className="flex items-center gap-3">
           <Button
             variant="ghost"
@@ -77,7 +77,6 @@ export function Header({ onSearchOpen, onMenuToggle }: HeaderProps) {
           </Link>
         </div>
 
-        {/* Center: Pill Search Bar */}
         <button
           type="button"
           onClick={onSearchOpen}
@@ -93,7 +92,6 @@ export function Header({ onSearchOpen, onMenuToggle }: HeaderProps) {
           </kbd>
         </button>
 
-        {/* Right: User Chip + Action Circles */}
         <div className="flex items-center gap-2">
           <Button
             variant="ghost"

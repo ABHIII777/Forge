@@ -40,7 +40,6 @@ export async function POST(
             return NextResponse.json({ error: "Discussion is locked" }, { status: 403 });
         }
 
-        // TODO(auth): use the signed-in user instead of the first user.
         const [author] = await db.select({ id: user.id }).from(user).limit(1);
         if (!author) {
             return NextResponse.json({ error: "Author not found" }, { status: 404 });

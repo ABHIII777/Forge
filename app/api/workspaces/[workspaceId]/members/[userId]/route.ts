@@ -119,7 +119,7 @@ export async function DELETE(
         }
 
         if (row.role === "owner") {
-            // Target is an owner: only allow removal if another owner remains.
+
             const owners = await ownerCount(workspaceId);
             const others = owners.filter((o) => o.userId !== userId);
             if (others.length === 0) {

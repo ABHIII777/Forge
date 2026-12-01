@@ -5,7 +5,6 @@ import { db } from "@/lib/db";
 import { label, project } from "@/db/schema";
 import { createLabelSchema } from "@/lib/validators";
 
-// TODO(auth): scope to labels of projects the signed-in user can access.
 export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const projectId = searchParams.get("projectId");

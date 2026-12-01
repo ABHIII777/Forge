@@ -20,10 +20,7 @@ export async function GET(req: Request) {
     }
 
     try {
-        // Project is the primary scope: a project already belongs to a workspace,
-        // so filtering by projectId alone is sufficient and avoids hiding rows
-        // when the stored workspaceId differs. With no params, return recent
-        // discussions across all scopes (used by the global /discussions page).
+
         const where = parsedProjectId?.success
             ? eq(discussion.projectId, parsedProjectId.data)
             : parsedWorkspaceId?.success

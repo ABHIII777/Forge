@@ -111,7 +111,7 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
 
   return (
     <>
-      {/* Desktop Floating Icon Rail (Planex style) */}
+
       <aside
         className="hidden lg:flex fixed left-4 top-20 bottom-6 z-30 w-[56px] flex-col items-center justify-between pointer-events-none"
         aria-label="Main navigation"
@@ -174,7 +174,6 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
         </div>
       </aside>
 
-      {/* Mobile Slide-Over Drawer */}
       <aside
         className={cn(
           "fixed left-0 top-0 z-40 h-screen w-64 border-r border-[var(--color-border-primary)] bg-[var(--color-bg-elevated)] transition-transform duration-200 flex flex-col lg:hidden",

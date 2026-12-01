@@ -74,7 +74,7 @@ function BoardColumn({
           : "border-[var(--color-border-primary)] bg-[var(--color-bg-secondary)]"
       }`}
     >
-      {/* Ref-Img Column Header */}
+
       <div className="mb-3 flex items-center justify-between gap-2 rounded-xl bg-[var(--color-bg-elevated)] border border-[var(--color-border-primary)] px-3 py-2">
         <div className="flex items-center gap-2">
           <span
@@ -99,7 +99,6 @@ function BoardColumn({
         </button>
       </div>
 
-      {/* Cards Stack */}
       <div className="flex-1 space-y-3 min-h-[180px]">{children}</div>
     </div>
   );
@@ -125,7 +124,7 @@ function IssueCardContent({
 
   return (
     <Card className="rounded-2xl p-4 shadow-2xs hover:border-[var(--color-border-secondary)] hover:shadow-[var(--shadow-hard)] transition-all">
-      {/* Title + Drag Handle */}
+
       <div className="flex items-start justify-between gap-2">
         <Link
           href={`/workspaces/${workspaceId}/projects/${projectId}/issues/${issue.id}`}
@@ -145,12 +144,10 @@ function IssueCardContent({
         )}
       </div>
 
-      {/* Subtitle / Description or Issue Key */}
       <p className="mt-1 text-xs text-[var(--color-text-muted)] line-clamp-2">
         {issue.description?.trim() || `Issue #${issue.number}`}
       </p>
 
-      {/* Priority + Labels */}
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
         <Badge variant={prio.variant} size="sm">
           {prio.label}
@@ -170,7 +167,6 @@ function IssueCardContent({
         ))}
       </div>
 
-      {/* Footer: Counts, Date, Avatar, Quick Move */}
       <div className="mt-3.5 flex items-center justify-between gap-2 pt-3 border-t border-[var(--color-border-primary)] text-[11px] text-[var(--color-text-muted)]">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="inline-flex items-center gap-1 font-mono">

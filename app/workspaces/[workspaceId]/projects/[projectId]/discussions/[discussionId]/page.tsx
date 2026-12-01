@@ -165,7 +165,7 @@ export default function DiscussionDetailPage() {
   return (
     <AppShell>
       <div className="p-6 max-w-[1400px] mx-auto">
-        {/* Breadcrumb */}
+
         <div className="flex items-center gap-2 mb-6 text-sm text-[var(--color-text-muted)]">
           <Link href={`/workspaces/${workspaceId}/projects/${projectId}`} className="hover:text-[var(--color-text-primary)] transition-colors">
             {project?.name ?? "Project"}
@@ -179,9 +179,9 @@ export default function DiscussionDetailPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Main Content */}
+
           <div className="lg:col-span-2 space-y-6">
-            {/* Discussion Header */}
+
             <div>
               <div className="flex items-center gap-3 mb-2">
                 {discussion.isPinned && <Pin className="h-3.5 w-3.5 text-[var(--color-accent-primary)]" />}
@@ -193,7 +193,6 @@ export default function DiscussionDetailPage() {
               </h1>
             </div>
 
-            {/* Content */}
             <Card>
               <CardContent>
                 <div className="prose prose-invert max-w-none">
@@ -204,7 +203,6 @@ export default function DiscussionDetailPage() {
               </CardContent>
             </Card>
 
-            {/* Tags */}
             {discussionTags.length > 0 && (
               <div className="flex items-center gap-2">
                 <div className="flex flex-wrap gap-2">
@@ -219,13 +217,11 @@ export default function DiscussionDetailPage() {
 
             <Separator />
 
-            {/* Replies */}
             <div>
               <h2 className="text-lg font-semibold text-[var(--color-text-primary)] mb-4">
                 Replies ({replies.length})
               </h2>
 
-              {/* Reply Input */}
               <Card className="mb-4">
                 <CardContent>
                   <Textarea
@@ -287,7 +283,6 @@ export default function DiscussionDetailPage() {
             </div>
           </div>
 
-          {/* Sidebar */}
           <div className="space-y-6">
             <Card>
               <CardHeader><CardTitle>Details</CardTitle></CardHeader>

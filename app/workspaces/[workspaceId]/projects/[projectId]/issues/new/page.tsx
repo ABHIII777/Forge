@@ -7,11 +7,6 @@ import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { AppShell } from "@/components/layout/AppShell";
 
-// Frontend design only: no routing logic, no backend calls.
-// Fields mirror the user-settable columns of the `issue` table in db/schema.ts.
-// Auto/backend-owned columns are intentionally absent:
-// id, projectId (page context), number (sequenced), reporterId,
-// commentsCount, attachmentsCount, createdAt, updatedAt.
 export default function NewIssuePage() {
   return (
     <AppShell>

@@ -53,7 +53,7 @@ export default function ProfilePage() {
     <AppShell>
       <div className="p-6 max-w-[1400px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Profile Card */}
+
           <div className="lg:col-span-1">
             <Card>
               <CardContent className="text-center">
@@ -76,9 +76,8 @@ export default function ProfilePage() {
             </Card>
           </div>
 
-          {/* Main Content */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Stats */}
+
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <Card className="p-4 text-center">
                 <p className="text-2xl font-bold font-mono text-[var(--color-text-primary)]">{userProjects.length}</p>
@@ -98,7 +97,6 @@ export default function ProfilePage() {
               </Card>
             </div>
 
-            {/* Projects */}
             <Card>
               <CardHeader>
                 <CardTitle>Projects</CardTitle>
@@ -129,7 +127,6 @@ export default function ProfilePage() {
               </CardContent>
             </Card>
 
-            {/* Recent Activity */}
             <Card>
               <CardHeader>
                 <CardTitle>Recent Activity</CardTitle>

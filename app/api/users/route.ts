@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { user } from "@/db/schema";
 
-// TODO(auth): scope to members visible to the signed-in user.
 export async function GET() {
   try {
     const rows = await db

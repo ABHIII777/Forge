@@ -28,7 +28,6 @@ export default function IssuesPage() {
   const [createModalOpen, setCreateModalOpen] = React.useState(false);
   const [issuesVersion, setIssuesVersion] = React.useState(0);
 
-
   React.useEffect(() => {
     fetch(`/api/issues?projectId=${projectId}`)
       .then((res) => (res.ok ? res.json() : { issues : [] }))
@@ -109,7 +108,6 @@ export default function IssuesPage() {
           })}
         </nav>
 
-        {/* Filters */}
         <div className="flex items-center gap-3 mb-6">
           <div className="relative flex-1 max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--color-text-muted)]" />
@@ -131,7 +129,6 @@ export default function IssuesPage() {
           </select>
         </div>
 
-        {/* Issues List */}
         <Card>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -196,7 +193,6 @@ export default function IssuesPage() {
           )}
         </Card>
 
-        {/* Pagination */}
         <div className="flex items-center justify-between mt-4">
           <p className="text-sm text-[var(--color-text-muted)]">Showing {filteredIssues.length} of {issues.length} issues</p>
           <div className="flex items-center gap-2">

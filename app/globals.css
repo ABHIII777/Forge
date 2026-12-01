@@ -4,7 +4,6 @@
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  /* Warm-minimalist Planex palette (default) */
   --color-bg-primary: #f4f2f0;
   --color-bg-secondary: #faf9f8;
   --color-bg-tertiary: #ece9e5;
@@ -55,7 +54,6 @@
   --foreground: var(--color-text-primary);
 }
 
-/* Optional Dark Theme (via <html data-theme="dark"> from useAppearance) */
 [data-theme="dark"] {
   --color-bg-primary: #111111;
   --color-bg-secondary: #181818;
@@ -83,7 +81,6 @@
   --foreground: var(--color-text-primary);
 }
 
-/* Density (applied via <html data-density="..."> from useAppearance) */
 [data-density="compact"] {
   font-size: 14px;
 }

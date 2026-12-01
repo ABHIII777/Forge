@@ -115,7 +115,6 @@ export async function POST(req: Request) {
             }
         }
 
-        // TODO(auth): use the signed-in user instead of the first user.
         const [actor] = await db.select({ id: user.id }).from(user).limit(1);
         if (!actor) {
             return NextResponse.json({ error: "No users exist" }, { status: 404 });
