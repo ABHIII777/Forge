@@ -28,6 +28,10 @@ import {
   TableSkeleton,
 } from "@/components/feedback/Skeleton";
 import { CreateProjectModal } from "@/features/projects/components/CreateProjectModal";
+import {
+  CreateWorkspaceModal,
+  type CreateWorkspaceInput,
+} from "@/features/workspaces/components/CreateWorkspaceModal";
 import { PROJECT_STATUS_META } from "@/features/projects/lib/projectStatus";
 import { useDashboard } from "@/hooks/useDashboard";
 import { formatRelativeTime } from "@/lib/utils";
@@ -134,9 +138,35 @@ export default function DashboardPage() {
   const { data, loading, error, refetch } = useDashboard(selectedWorkspaceId);
   const [period, setPeriod] = React.useState<(typeof PERIODS)[number]>("Today");
   const [isCreateModalOpen, setIsCreateModalOpen] = React.useState(false);
+  const [isCreateWorkspaceOpen, setIsCreateWorkspaceOpen] =
+    React.useState(false);
   const [spotlightProjectId, setSpotlightProjectId] = React.useState<
     string | null
   >(null);
+
+  const handleCreateWorkspace = async (input: CreateWorkspaceInput) => {
+    try {
+      const payload: Record<string, string> = { name: input.name };
+      if (input.slug) payload.slug = input.slug;
+      if (input.description) payload.description = input.description;
+
+      const res = await fetch("/api/workspaces", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const body = await res.json().catch(() => null);
+      if (!res.ok) return;
+
+      if (body?.workspace?.id) {
+        setSpotlightProjectId(null);
+        setSelectedWorkspaceId(body.workspace.id as string);
+      }
+      await refetch();
+    } catch (err) {
+      console.error("Failed to create workspace", err);
+    }
+  };
 
   const firstName = data?.user.displayName.split(" ")[0] ?? "there";
   const activeWorkspace = data?.workspaces.find(
@@ -224,6 +254,15 @@ export default function DashboardPage() {
                 </button>
               ))}
             </div>
+
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => setIsCreateWorkspaceOpen(true)}
+            >
+              <Plus className="h-4 w-4" />
+              New Workspace
+            </Button>
 
             <Button
               variant="primary"
@@ -620,6 +659,11 @@ export default function DashboardPage() {
             ? selectedWorkspaceId
             : data?.selectedWorkspaceId ?? data?.workspaces[0]?.id
         }
+      />
+      <CreateWorkspaceModal
+        open={isCreateWorkspaceOpen}
+        onOpenChange={setIsCreateWorkspaceOpen}
+        onCreate={handleCreateWorkspace}
       />
     </AppShell>
   );

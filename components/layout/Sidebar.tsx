@@ -86,10 +86,14 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
     setSelectedWorkspaceId(draft.id);
 
     try {
+      const payload: Record<string, string> = { name: input.name };
+      if (input.slug) payload.slug = input.slug;
+      if (input.description) payload.description = input.description;
+
       const res = await fetch("/api/workspaces", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(input),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -134,6 +138,15 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
               </Link>
             );
           })}
+          <button
+            type="button"
+            onClick={() => setIsCreateWorkspaceOpen(true)}
+            title="New Workspace"
+            aria-label="New Workspace"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-[var(--color-text-muted)] transition-all hover:bg-[var(--color-bg-tertiary)] hover:text-[var(--color-text-primary)]"
+          >
+            <Plus className="h-[18px] w-[18px]" strokeWidth={1.75} />
+          </button>
         </div>
 
         <div className="pointer-events-auto flex flex-col items-center gap-1.5 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-elevated)] p-1.5 shadow-[var(--shadow-hard)]">
